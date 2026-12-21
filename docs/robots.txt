@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /go.html
+
+Sitemap: https://rodriguezrosm.github.io/ru-vless-free-configs/sitemap.xml

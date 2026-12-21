@@ -130,19 +130,43 @@ def write_sub(path: Path, lines: list[str], *, b64: bool = False) -> None:
 
 
 def update_readme_stats(total_alive: int, reality_count: int, fast_count: int, port443_count: int) -> None:
+    now_msk_dt = datetime.now(timezone.utc) + timedelta(hours=3)
+    now_msk = now_msk_dt.strftime("%d.%m.%Y %H:%M МСК")
+    now_iso = now_msk_dt.strftime("%Y-%m-%d")
+
     readme = ROOT / "README.md"
-    if not readme.exists():
-        return
-    now_msk = (datetime.now(timezone.utc) + timedelta(hours=3)).strftime("%d.%m.%Y %H:%M МСК")
-    block = (
-        "<!-- STATS:START -->\n"
-        f"- **Последнее автообновление:** `{now_msk}`\n"
-        f"- **Проверено живых серверов:** `{total_alive}` (VLESS Reality: `{reality_count}` · быстрых <150 мс: `{fast_count}` · порт 443: `{port443_count}`)\n"
-        "<!-- STATS:END -->"
-    )
-    txt = readme.read_text(encoding="utf-8")
-    updated = re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->", block, txt, flags=re.S)
-    readme.write_text(updated, encoding="utf-8")
+    if readme.exists():
+        block = (
+            "<!-- STATS:START -->\n"
+            f"- **Последнее автообновление:** `{now_msk}`\n"
+            f"- **Проверено живых серверов:** `{total_alive}` (VLESS Reality: `{reality_count}` · быстрых <150 мс: `{fast_count}` · порт 443: `{port443_count}`)\n"
+            "<!-- STATS:END -->"
+        )
+        txt = readme.read_text(encoding="utf-8")
+        readme.write_text(re.sub(r"<!-- STATS:START -->.*?<!-- STATS:END -->", block, txt, flags=re.S), encoding="utf-8")
+
+    docs_index = ROOT / "docs" / "index.html"
+    if docs_index.exists():
+        html_block = (
+            "<!-- STATS_HTML:START -->\n"
+            '      <div class="stats">\n'
+            f'        <span class="pill">Обновлено: {now_msk}</span>\n'
+            f'        <span class="pill">Живых серверов: {total_alive}</span>\n'
+            f'        <span class="pill">VLESS Reality: {reality_count}</span>\n'
+            f'        <span class="pill">Порт 443 (LTE): {port443_count}</span>\n'
+            "      </div>\n"
+            "      <!-- STATS_HTML:END -->"
+        )
+        htxt = docs_index.read_text(encoding="utf-8")
+        docs_index.write_text(
+            re.sub(r"<!-- STATS_HTML:START -->.*?<!-- STATS_HTML:END -->", html_block, htxt, flags=re.S),
+            encoding="utf-8",
+        )
+
+    sitemap = ROOT / "docs" / "sitemap.xml"
+    if sitemap.exists():
+        stxt = sitemap.read_text(encoding="utf-8")
+        sitemap.write_text(re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{now_iso}</lastmod>", stxt), encoding="utf-8")
 
 
 def main() -> int:
