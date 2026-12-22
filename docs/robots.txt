@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /go.html
 
-Sitemap: https://rodriguezrosm.github.io/ru-vless-free-configs/sitemap.xml
+Sitemap: https://kotgarfield4-beep.github.io/vpn/sitemap.xml

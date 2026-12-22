@@ -28,11 +28,11 @@
 
 | Подписка | Что внутри | Ссылка (RAW) |
 |---|---|---|
-| **VLESS Reality (рекомендуется)** | Только проверенные `VLESS + Reality` | `https://raw.githubusercontent.com/RodriguezRosm/ru-vless-free-configs/main/sub/vless_reality.txt` |
-| **Порт 443 (под мобильный LTE)** | Узлы на 443 порту для мобильных сетей | `https://raw.githubusercontent.com/RodriguezRosm/ru-vless-free-configs/main/sub/port443_lte.txt` |
-| **Быстрые < 150 мс (YouTube)** | Отсортированы по минимальной задержке | `https://raw.githubusercontent.com/RodriguezRosm/ru-vless-free-configs/main/sub/fast_youtube.txt` |
-| **Все живые (Base64)** | Полный список (для v2rayNG / Shadowrocket) | `https://raw.githubusercontent.com/RodriguezRosm/ru-vless-free-configs/main/sub/all.txt` |
-| **Все живые (Plain)** | Полный список открытым текстом | `https://raw.githubusercontent.com/RodriguezRosm/ru-vless-free-configs/main/sub/all_plain.txt` |
+| **VLESS Reality (рекомендуется)** | Только проверенные `VLESS + Reality` | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/vless_reality.txt` |
+| **Порт 443 (под мобильный LTE)** | Узлы на 443 порту для мобильных сетей | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/port443_lte.txt` |
+| **Быстрые < 150 мс (YouTube)** | Отсортированы по минимальной задержке | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/fast_youtube.txt` |
+| **Все живые (Base64)** | Полный список (для v2rayNG / Shadowrocket) | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/all.txt` |
+| **Все живые (Plain)** | Полный список открытым текстом | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/all_plain.txt` |
 
 ---
 
@@ -60,3 +60,7 @@
 
 ### ⚠️ Отказ от ответственности
 Репозиторий автоматически агрегирует и проверяет TCP-доступность конфигураций из открытых публичных источников GitHub в образовательных и исследовательских целях.
+
+---
+
+📡 Ежедневный мониторинг серверов, статус LTE-маршрутов и заметки по настройке: **[@penvpn_blog](https://t.me/penvpn_blog)** · Бот с тестом 3 дня: **[@PENVPN_BOT](https://t.me/PENVPN_BOT?start=org_gh_01)**
