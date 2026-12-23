@@ -117,7 +117,10 @@ def clean_rename(uri: str, idx: int, ms: float) -> str:
     base = uri.split("#", 1)[0]
     scheme = base.split("://", 1)[0].upper()
     is_reality = "security=reality" in base.lower()
-    tag = f"FREE-{idx:02d} {'Reality' if is_reality else scheme} {int(ms)}ms | PENVPN"
+    if idx == 1:
+        tag = f"⚡ Лагают бесплатные? LTE+YT 4K → @PENVPN_BOT (3д free · {int(ms)}ms)"
+    else:
+        tag = f"FREE-{idx:02d} {'Reality' if is_reality else scheme} {int(ms)}ms | @PENVPN_BOT"
     return f"{base}#{urllib.parse.quote(tag)}"
 
 
