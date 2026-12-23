@@ -34,10 +34,10 @@ SOURCES = [
 ]
 
 ALLOWED_SCHEMES = ("vless://", "hysteria2://", "hy2://", "trojan://")
-MAX_CANDIDATES = 450
+MAX_CANDIDATES = 600
 MAX_KEEP = 80
 TCP_TIMEOUT_S = 2.2
-WORKERS = 40
+WORKERS = 50
 
 BOT_LINK = "https://t.me/PENVPN_BOT?start=org_gh_free"
 PROFILE_HEADER = [
@@ -173,21 +173,37 @@ def update_readme_stats(total_alive: int, reality_count: int, fast_count: int, p
 
 
 def main() -> int:
-    raw: list[str] = []
+    chunks: list[list[str]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(SOURCES)) as ex:
         for chunk in ex.map(fetch_source, SOURCES):
-            raw.extend(chunk)
+            if chunk:
+                chunks.append(chunk)
+
+    # Round-robin across all sources so one giant feed never starves Reality feeds.
+    interleaved: list[str] = []
+    max_len = max((len(c) for c in chunks), default=0)
+    for i in range(max_len):
+        for c in chunks:
+            if i < len(c):
+                interleaved.append(c[i])
 
     seen_endpoints: set[tuple[str, int, str]] = set()
-    candidates: list[str] = []
-    for uri in raw:
+    reality_cands: list[str] = []
+    other_cands: list[str] = []
+    for uri in interleaved:
         ep = parse_endpoint(uri)
         if not ep or ep in seen_endpoints:
             continue
         seen_endpoints.add(ep)
-        candidates.append(uri)
-        if len(candidates) >= MAX_CANDIDATES:
+        if ep[2] == "vless" and "security=reality" in uri.lower():
+            if len(reality_cands) < 420:
+                reality_cands.append(uri)
+        elif len(other_cands) < 250:
+            other_cands.append(uri)
+        if len(reality_cands) >= 420 and len(other_cands) >= 250:
             break
+
+    candidates = (reality_cands + other_cands)[:MAX_CANDIDATES]
 
     alive: list[tuple[float, str, str, int]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as ex:
@@ -196,20 +212,22 @@ def main() -> int:
                 alive.append(res)
 
     alive.sort(key=lambda x: x[0])
-    alive = alive[:MAX_KEEP]
+    alive_reality = [x for x in alive if x[2] == "vless" and "security=reality" in x[1].lower()]
+    alive_other = [x for x in alive if not (x[2] == "vless" and "security=reality" in x[1].lower())]
+    keep_reality = alive_reality[:50]
+    keep_other = alive_other[: max(0, MAX_KEEP - len(keep_reality))]
+    alive = sorted(keep_reality + keep_other, key=lambda x: x[0])[:MAX_KEEP]
     if not alive:
         print("NO_ALIVE_NODES_SKIP_WRITE")
         return 1
 
     SUB_DIR.mkdir(parents=True, exist_ok=True)
-    all_lines = [clean_rename(u, i + 1, ms) for i, (ms, u, _, _) in enumerate(alive)]
-    reality_lines = [
-        clean_rename(u, i + 1, ms)
-        for i, (ms, u, sc, _) in enumerate(alive)
-        if sc == "vless" and "security=reality" in u.lower()
-    ]
-    fast_lines = [clean_rename(u, i + 1, ms) for i, (ms, u, _, _) in enumerate(alive[:25])]
-    p443_lines = [clean_rename(u, i + 1, ms) for i, (ms, u, _, port) in enumerate(alive) if port == 443]
+    all_lines = [clean_rename(u, i, ms) for i, (ms, u, _, _) in enumerate(alive, start=1)]
+    reality_items = [(ms, u) for ms, u, sc, _ in alive if sc == "vless" and "security=reality" in u.lower()]
+    reality_lines = [clean_rename(u, i, ms) for i, (ms, u) in enumerate(reality_items, start=1)]
+    fast_lines = [clean_rename(u, i, ms) for i, (ms, u, _, _) in enumerate(alive[:25], start=1)]
+    p443_items = [(ms, u) for ms, u, _, port in alive if port == 443]
+    p443_lines = [clean_rename(u, i, ms) for i, (ms, u) in enumerate(p443_items, start=1)]
 
     write_sub(SUB_DIR / "all_plain.txt", all_lines, b64=False)
     write_sub(SUB_DIR / "all.txt", all_lines, b64=True)
