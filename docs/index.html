@@ -21,7 +21,9 @@
     .cta-box ul { margin:8px 0 16px; padding-left:18px; color:#dbe7ff; }
     .cta-box li { margin:4px 0; }
     .btn { display:inline-block; background:var(--acc); color:#fff; text-decoration:none; font-weight:700; padding:13px 22px; border-radius:12px; font-size:16px; border:none; cursor:pointer; }
-    .btn:hover { filter:brightness(1.08); }
+    .btn-sec { display:inline-block; background:#1c2b52; color:#eaf1ff; text-decoration:none; font-weight:700; padding:13px 22px; border-radius:12px; font-size:16px; border:1px solid #3c5da8; cursor:pointer; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn:hover, .btn-sec:hover { filter:brightness(1.08); }
     .btn-sm { padding:7px 12px; font-size:13px; border-radius:8px; background:#23355f; color:#fff; border:1px solid #35508f; cursor:pointer; }
     .btn-sm.copied { background:var(--ok); border-color:var(--ok); color:#041a0b; }
     .stats { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
@@ -78,24 +80,27 @@
       <p>Автообновляемая каждые 30 минут база живых узлов с проверкой TCP-доступности для <strong>Happ, v2RayTun, Karing, v2rayNG, Hiddify, Throne и Shadowrocket</strong>.</p>
       <!-- STATS_HTML:START -->
       <div class="stats">
-        <span class="pill">Обновлено: 24.12.2026 11:59 МСК</span>
+        <span class="pill">Обновлено: 24.12.2026 16:21 МСК</span>
         <span class="pill">Живых серверов: 80</span>
         <span class="pill">VLESS Reality: 50</span>
-        <span class="pill">Порт 443 (LTE): 52</span>
+        <span class="pill">Порт 443 (TLS): 48</span>
       </div>
       <!-- STATS_HTML:END -->
     </section>
 
     <section class="cta-box">
       <h3>Нужен стабильный YouTube 4K без рекламы вечером?</h3>
-      <p style="color:#c8d8ff;">Выделенный профиль <strong>PENVPN</strong> настраивается в 1 клик за 30 секунд прямо в Telegram:</p>
+      <p style="color:#c8d8ff;">Выделенный профиль <strong>PENVPN</strong> работает в <strong>Telegram</strong> (3 дня бесплатно) и <strong>на сайте без Telegram</strong> (личный кабинет по ссылке, оплата СБП):</p>
       <ul>
         <li><strong>3 выделенные локации (Финляндия · Германия · Албания)</strong> — быстрый VLESS Reality без перегрузок</li>
         <li><strong>YouTube 4K без рекламы</strong> на iPhone, Android, ПК и Android TV</li>
         <li><strong>Банки РФ и Госуслуги работают напрямую</strong> — отключать VPN не нужно</li>
-        <li><strong>3 дня бесплатно без карты</strong>, далее 3 устройства от 108 ₽/мес (СБП РФ и USDT)</li>
+        <li><strong>3 дня бесплатно в боте</strong> или сразу на сайте без Telegram: <strong>69 ₽ / 10 дней · 199 ₽ / мес · от 108 ₽/мес за год</strong> (СБП)</li>
       </ul>
-      <a class="btn" href="https://t.me/PENVPN_BOT?start=org_gh_pages" rel="noopener">Забрать 3 дня бесплатно в @PENVPN_BOT →</a>
+      <div class="btn-row">
+        <a class="btn" href="https://happ.penvpn.ru/new" rel="noopener">Подключить без Telegram (СБП · от 69 ₽) →</a>
+        <a class="btn-sec" href="https://t.me/PENVPN_BOT?start=org_gh_pages" rel="noopener">3 дня бесплатно в @PENVPN_BOT →</a>
+      </div>
     </section>
 
     <h2>Готовые ссылки подписок (импорт в 1 клик)</h2>
@@ -109,7 +114,7 @@
       </div>
       <div class="card">
         <div class="row">
-          <div><strong>Порт 443 (под мобильный LTE)</strong> — узлы на 443 порту</div>
+          <div><strong>Порт 443 (TLS / Reality)</strong> — узлы на стандартном 443 порту</div>
           <button class="btn-sm" data-copy="https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/port443_lte.txt">Скопировать URL</button>
         </div>
         <code>https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/port443_lte.txt</code>
@@ -146,8 +151,8 @@
         <tr><td>Скорость вечером / YouTube 4K</td><td>Зависит от нагрузки, часто обрывается</td><td>Стабильный 4K без рекламы (FI / DE / AL)</td></tr>
         <tr><td>Мобильный интернет</td><td>Нестабильно</td><td>Выделенные VLESS Reality узлы (FI / DE / AL)</td></tr>
         <tr><td>Сбер, Т-Банк, Госуслуги</td><td>Нужна ручная настройка маршрутов</td><td>Работают напрямую из коробки</td></tr>
-        <tr><td>Подключение</td><td>Ручной перебор узлов</td><td>Автоимпорт за 30 секунд в Telegram</td></tr>
-        <tr><td>Цена</td><td>0 ₽</td><td><strong>3 дня бесплатно</strong>, далее от 108 ₽/мес</td></tr>
+        <tr><td>Подключение</td><td>Ручной перебор узлов</td><td>1 клик в Telegram или на сайте <a href="https://happ.penvpn.ru/new" style="color:#7fb0ff;">happ.penvpn.ru/new</a> (без Telegram)</td></tr>
+        <tr><td>Цена</td><td>0 ₽</td><td><strong>3 дня бесплатно</strong> в боте, на сайте от 69 ₽/10д · от 108 ₽/мес за год</td></tr>
       </tbody>
     </table>
 
@@ -162,7 +167,7 @@
     </details>
 
     <div class="foot">
-      Проект в исследовательских и образовательных целях. Исходный код и RAW-подписки: <a href="https://github.com/kotgarfield4-beep/vpn" style="color:#8db4ff;">GitHub</a>.
+      Проект в исследовательских и образовательных целях. RAW-подписки: <a href="https://github.com/kotgarfield4-beep/vpn" style="color:#8db4ff;">GitHub</a> · Доступ без Telegram: <a href="https://happ.penvpn.ru/new" style="color:#8db4ff;">happ.penvpn.ru/new</a> · <a href="partners.html" style="color:#8db4ff;">Установщикам и B2B-партнёрам (готовые prepaid-ссылки)</a>.
     </div>
   </div>
   <script>

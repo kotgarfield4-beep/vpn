@@ -40,13 +40,14 @@ TCP_TIMEOUT_S = 2.2
 WORKERS = 50
 
 BOT_LINK = "https://t.me/PENVPN_BOT?start=org_gh_sub"
+WEB_LINK = "https://happ.penvpn.ru/new"
 PROFILE_HEADER = [
     "#profile-title: base64:8J+agCBQRU5WUE4gRnJlZSBWTEVTUyBSVQ==",  # 🚀 PENVPN Free VLESS RU
     "#profile-update-interval: 1",
     "#subscription-userinfo: upload=0; download=0; total=10995116277760; expire=0",
     f"#support-url: {BOT_LINK}",
-    f"#profile-web-page-url: {BOT_LINK}",
-    "#announce: base64:" + base64.b64encode("⚡ Бесплатные ключи перегружены? PENVPN (Финляндия/Германия/Албания + YouTube 4K без рекламы) — 3 дня бесплатно: t.me/PENVPN_BOT?start=org_gh_sub".encode("utf-8")).decode("ascii"),
+    f"#profile-web-page-url: {WEB_LINK}",
+    "#announce: base64:" + base64.b64encode("⚡ Лагают бесплатные? Выделенный PENVPN (FI/DE/AL + YouTube 4K без рекламы): 3 дня free t.me/PENVPN_BOT?start=org_gh_sub · Без Telegram (СБП от 69₽): happ.penvpn.ru/new".encode("utf-8")).decode("ascii"),
 ]
 
 
@@ -118,9 +119,9 @@ def clean_rename(uri: str, idx: int, ms: float) -> str:
     scheme = base.split("://", 1)[0].upper()
     is_reality = "security=reality" in base.lower()
     if idx == 1:
-        tag = f"⚡ Лагают бесплатные? YouTube 4K без рекламы → @PENVPN_BOT (3д free · {int(ms)}ms)"
+        tag = f"⚡ Без Telegram (СБП) → happ.penvpn.ru/new · 3д free → @PENVPN_BOT ({int(ms)}ms)"
     elif idx % 5 == 0:
-        tag = f"🚀 Быстрый VLESS Reality · 3 дня free → @PENVPN_BOT ({int(ms)}ms)"
+        tag = f"🚀 Быстрый VLESS Reality · happ.penvpn.ru/new · @PENVPN_BOT ({int(ms)}ms)"
     else:
         tag = f"FREE-{idx:02d} {'Reality' if is_reality else scheme} {int(ms)}ms | @PENVPN_BOT"
     return f"{base}#{urllib.parse.quote(tag)}"
@@ -158,7 +159,7 @@ def update_readme_stats(total_alive: int, reality_count: int, fast_count: int, p
             f'        <span class="pill">Обновлено: {now_msk}</span>\n'
             f'        <span class="pill">Живых серверов: {total_alive}</span>\n'
             f'        <span class="pill">VLESS Reality: {reality_count}</span>\n'
-            f'        <span class="pill">Порт 443 (LTE): {port443_count}</span>\n'
+            f'        <span class="pill">Порт 443 (TLS): {port443_count}</span>\n'
             "      </div>\n"
             "      <!-- STATS_HTML:END -->"
         )

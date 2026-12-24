@@ -9,15 +9,15 @@
 > - 🏦 **Банки РФ и Госуслуги работают напрямую** — выключать VPN не нужно
 > - 📱 **3 устройства** от `108 ₽/мес` (или «Семья · 6 устройств» — `249 ₽/мес`, СБП РФ и USDT)
 >
-> 👉 **[Забрать 3 дня бесплатно в @PENVPN_BOT](https://t.me/PENVPN_BOT?start=org_gh_free)**
+> 👉 **[Купить без Telegram за 1 минуту (СБП · 69 ₽/10д · 199 ₽/мес)](https://happ.penvpn.ru/new)** · **[3 дня бесплатно в @PENVPN_BOT](https://t.me/PENVPN_BOT?start=org_gh_free)**
 
 ---
 
 ## 📊 Живая статистика сборов
 
 <!-- STATS:START -->
-- **Последнее автообновление:** `24.12.2026 11:59 МСК`
-- **Проверено живых серверов:** `80` (VLESS Reality: `50` · быстрых <150 мс: `25` · порт 443: `52`)
+- **Последнее автообновление:** `24.12.2026 16:21 МСК`
+- **Проверено живых серверов:** `80` (VLESS Reality: `50` · быстрых <150 мс: `25` · порт 443: `48`)
 <!-- STATS:END -->
 
 ---
@@ -29,7 +29,7 @@
 | Подписка | Что внутри | Ссылка (RAW) |
 |---|---|---|
 | **VLESS Reality (рекомендуется)** | Только проверенные `VLESS + Reality` | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/vless_reality.txt` |
-| **Порт 443 (под мобильный LTE)** | Узлы на 443 порту для мобильных сетей | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/port443_lte.txt` |
+| **Порт 443 (TLS / Reality)** | Узлы на стандартном 443 порту | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/port443_lte.txt` |
 | **Быстрые < 150 мс (YouTube)** | Отсортированы по минимальной задержке | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/fast_youtube.txt` |
 | **Все живые (Base64)** | Полный список (для v2rayNG / Shadowrocket) | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/all.txt` |
 | **Все живые (Plain)** | Полный список открытым текстом | `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/all_plain.txt` |
@@ -46,7 +46,7 @@
 | Настройка | Ручной подбор рабочего узла | 1 клик за 30 секунд в Telegram |
 | Стоимость | Бесплатно | **3 дня бесплатно**, далее от `108 ₽/мес` (3 устр.) |
 
-👉 **[Подключить PENVPN на 3 дня бесплатно →](https://t.me/PENVPN_BOT?start=org_gh_free)**
+👉 **[Подключить без Telegram (happ.penvpn.ru/new) →](https://happ.penvpn.ru/new)** · **[3 дня бесплатно в @PENVPN_BOT →](https://t.me/PENVPN_BOT?start=org_gh_free)**
 
 ---
 
@@ -74,4 +74,4 @@ Auto-updated every 30 minutes via GitHub Actions with live TCP latency checks fo
 
 ---
 
-📡 Статус серверов и заметки по настройке: **[@penvpn_blog](https://t.me/penvpn_blog)** · Бот с тестом 3 дня: **[@PENVPN_BOT](https://t.me/PENVPN_BOT?start=org_gh_01)**
+📡 Статус серверов: **[@penvpn_blog](https://t.me/penvpn_blog)** · Доступ без Telegram: **[happ.penvpn.ru/new](https://happ.penvpn.ru/new)** · Бот с тестом 3 дня: **[@PENVPN_BOT](https://t.me/PENVPN_BOT?start=org_gh_01)** · **[B2B / Установщикам (опт готовых ссылок)](https://kotgarfield4-beep.github.io/vpn/partners.html)**
