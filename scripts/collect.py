@@ -39,14 +39,14 @@ MAX_KEEP = 80
 TCP_TIMEOUT_S = 2.2
 WORKERS = 50
 
-BOT_LINK = "https://t.me/PENVPN_BOT?start=org_gh_free"
+BOT_LINK = "https://t.me/PENVPN_BOT?start=org_gh_sub"
 PROFILE_HEADER = [
     "#profile-title: base64:8J+agCBQRU5WUE4gRnJlZSBWTEVTUyBSVQ==",  # 🚀 PENVPN Free VLESS RU
     "#profile-update-interval: 1",
     "#subscription-userinfo: upload=0; download=0; total=10995116277760; expire=0",
     f"#support-url: {BOT_LINK}",
     f"#profile-web-page-url: {BOT_LINK}",
-    "#announce: base64:" + base64.b64encode("📶 Бесплатные ключи перегружены? PENVPN (LTE-режим + YouTube 4K без рекламы) — 3 дня бесплатно: t.me/PENVPN_BOT?start=org_gh_free".encode("utf-8")).decode("ascii"),
+    "#announce: base64:" + base64.b64encode("📶 Бесплатные ключи перегружены? PENVPN (LTE-режим + YouTube 4K без рекламы) — 3 дня бесплатно: t.me/PENVPN_BOT?start=org_gh_sub".encode("utf-8")).decode("ascii"),
 ]
 
 
@@ -119,6 +119,8 @@ def clean_rename(uri: str, idx: int, ms: float) -> str:
     is_reality = "security=reality" in base.lower()
     if idx == 1:
         tag = f"⚡ Лагают бесплатные? LTE+YT 4K → @PENVPN_BOT (3д free · {int(ms)}ms)"
+    elif idx % 5 == 0:
+        tag = f"🚀 Без тормозов на LTE · 3 дня free → @PENVPN_BOT ({int(ms)}ms)"
     else:
         tag = f"FREE-{idx:02d} {'Reality' if is_reality else scheme} {int(ms)}ms | @PENVPN_BOT"
     return f"{base}#{urllib.parse.quote(tag)}"

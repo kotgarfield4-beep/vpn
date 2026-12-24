@@ -16,8 +16,8 @@
 ## 📊 Живая статистика сборов
 
 <!-- STATS:START -->
-- **Последнее автообновление:** `24.12.2026 04:03 МСК`
-- **Проверено живых серверов:** `80` (VLESS Reality: `50` · быстрых <150 мс: `25` · порт 443: `48`)
+- **Последнее автообновление:** `24.12.2026 09:10 МСК`
+- **Проверено живых серверов:** `80` (VLESS Reality: `50` · быстрых <150 мс: `25` · порт 443: `57`)
 <!-- STATS:END -->
 
 ---
@@ -60,6 +60,17 @@
 
 ### ⚠️ Отказ от ответственности
 Репозиторий автоматически агрегирует и проверяет TCP-доступность конфигураций из открытых публичных источников GitHub в образовательных и исследовательских целях.
+
+---
+
+## 🌍 English Summary (Free VLESS Reality / Hysteria2 / Sing-box Configs 2026–2027)
+
+Auto-updated every 30 minutes via GitHub Actions with live TCP latency checks for **Happ, Karing, v2RayTun, v2rayNG, Hiddify, Sing-box, Throne, Nekoray, Shadowrocket**.
+- Direct RAW subscription (VLESS Reality): `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/vless_reality.txt`
+- Port 443 mobile-friendly list: `https://raw.githubusercontent.com/kotgarfield4-beep/vpn/main/sub/port443_lte.txt`
+- Need dedicated low-latency routes (LTE bypass + YouTube 4K ad-free, 3 devices, 3-day free trial without card)? Open **[@PENVPN_BOT](https://t.me/PENVPN_BOT?start=org_gh_free)**.
+
+`Keywords:` free vless reality configs russia 2026 2027, hysteria2 subscription, sing-box, karing, happ, v2raytun, hiddify, v2rayng, бесплатные ключи vless reality, подписка для karing happ v2raytun, lte vpn конфиги.
 
 ---
 
